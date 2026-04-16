@@ -1,17 +1,22 @@
 /**
  * Root.tsx - Main Remotion composition for war documentary video.
  *
- * Auto-detects:
+ * AUTO-DETECTED ASSETS (do not change):
  * - All images: assets/images/Image_1.jpg → Image_N.jpg
  * - Voiceover: assets/voiceover.mp3
- * - Script: assets/script.txt (or script.json)
+ * - Script: via PIPELINE CONFIG below
  *
- * Generates:
- * - 150 images across ~22 min voiceover (evenly distributed)
- * - Dynamic subtitles synced to script paragraphs
+ * GENERATES:
+ * - Images evenly distributed across voiceover duration
+ * - Dynamic subtitles synced to script chunks
  * - Cinematic war visual effects
  * - Flash/glitch transitions between scenes
  * - Subtitle system with emphasis highlighting
+ *
+ * ============================================================
+ * PIPELINE USERS: Edit the PIPELINE CONFIG section below.
+ * Do NOT edit CONFIG directly — use the PIPELINE_* constants.
+ * ============================================================
  */
 
 import React, { useMemo } from "react";
@@ -34,15 +39,21 @@ import { LoadingOverlay } from "./components/LoadingOverlay";
 import { distributeScenesEvenly, parseScriptToSubtitles } from "./utils/timing";
 
 // ============================================================
+// PIPELINE CONFIG — Replace these values before rendering
+// Stage 6 agent fills these in from the manifest
+// ============================================================
+const PIPELINE_VIDEO_TITLE = "OPERATION MINCEMEAT";  // ← Set from stage_2 title
+const PIPELINE_SUBTITLE = "Britain's Greatest WWII Deception";  // ← Set from stage_2
+// SCRIPT_TEXT is set below after CONFIG (see SCRIPT_TEXT constant)
+
+// ============================================================
 // CONFIGURATION - Adjust these for your project
 // ============================================================
 const CONFIG = {
-  // Auto-detect images count (set to actual number of images)
-  // For this project: 150 images
+  // PIPELINE: Set imageCount from .pipeline/stage_5_prompts.json image count
   imageCount: 150,
 
-  // Voiceover duration in seconds (will be auto-detected in production)
-  // For this project: ~22 min voiceover = ~1320 seconds
+  // PIPELINE: Set voiceoverDurationSeconds from stage_3 audio duration
   voiceoverDurationSeconds: 1320,
 
   // Transition settings
@@ -246,7 +257,7 @@ const TitleCard: React.FC<{ totalFrames: number }> = ({ totalFrames }) => {
             marginBottom: "1rem",
           }}
         >
-          Operation Mincemeat
+          {PIPELINE_VIDEO_TITLE}
         </div>
         <div
           style={{
@@ -257,7 +268,7 @@ const TitleCard: React.FC<{ totalFrames: number }> = ({ totalFrames }) => {
             textTransform: "uppercase",
           }}
         >
-          Britain's Greatest WWII Deception
+          {PIPELINE_SUBTITLE}
         </div>
       </div>
     </AbsoluteFill>
